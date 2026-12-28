@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Farolero</title>
+<meta name="claude:search" content="Farolero es un juego 3D low poly de supervivencia contra hordas. Mueves a un farolero por un panteón de noche con velas y cempasúchil, tus armas atacan solas y eliges mejoras al subir de nivel. Aguanta ocho minutos y vence al Gran Nahual para que amanezca. Se juega con teclado o con el dedo. Survivors-like, roguelite, acción.">
+<meta name="description" content="Juego 3D de supervivencia contra hordas en un panteón mexicano. Aguanta hasta el amanecer.">
+<meta name="theme-color" content="#141a42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0246f'/%3E%3Cpath d='M16 5c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13z' fill='%23ffb648'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="game" aria-label="Juego Farolero"></canvas>
+<canvas id="numbers" aria-hidden="true"></canvas>
+
+<div id="hud" hidden>
+  <div id="xp"><i id="xpFill"></i></div>
+  <div class="top">
+    <div class="left">
+      <div id="hp"><i id="hpFill"></i><span id="hpText"></span></div>
+      <div id="arsenal"></div>
+    </div>
+    <div id="clock"><b id="time">0:00</b><span id="level">Nivel 1</span></div>
+    <div class="right">
+      <span id="kills"></span><span id="coins"></span>
+      <button id="pauseBtn" class="round" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    </div>
+  </div>
+  <div id="boss" hidden><span id="bossName"></span><div><i id="bossFill"></i></div></div>
+  <p id="notice" role="status"></p>
+  <div id="stick" hidden><i></i></div>
+  <button id="dashBtn" aria-label="Esquivar"><svg viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg></button>
+</div>
+
+<main id="menu" class="screen">
+  <div class="title">
+    <h1>Farolero</h1>
+    <p>Cuida la última luz del panteón. Aguanta ocho minutos y haz que amanezca.</p>
+    <div class="row">
+      <button id="playBtn" class="big">Encender el farol</button>
+      <button id="altarBtn" class="alt">Altar <span id="menuCoins"></span></button>
+    </div>
+    <p class="keys only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverte <kbd>Espacio</kbd> esquivar. Atacas en automático.</p>
+    <p class="keys only-touch">Arrastra el dedo para moverte. Atacas en automático.</p>
+    <p id="best"></p>
+    <div class="row small"><button id="soundBtn" class="link"></button><button id="qualityBtn" class="link"></button></div>
+  </div>
+</main>
+
+<section id="levelup" class="screen veil" hidden role="dialog" aria-modal="true" aria-labelledby="luTitle">
+  <h2 id="luTitle"></h2>
+  <div id="cards"></div>
+  <button id="rerollBtn" class="alt"></button>
+</section>
+
+<section id="altar" class="screen veil" hidden role="dialog" aria-modal="true" aria-labelledby="altarTitle">
+  <h2 id="altarTitle">Tu altar</h2>
+  <p>Las ofrendas te acompañan en todas las partidas. Tienes <b id="altarCoins"></b>.</p>
+  <div id="offers"></div>
+  <button id="altarClose" class="big">Volver</button>
+</section>
+
+<section id="pause" class="screen veil" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <h2 id="pauseTitle">Pausa</h2>
+  <div id="build"></div>
+  <div class="row"><button id="resumeBtn" class="big">Seguir</button><button id="quitBtn" class="alt">Terminar partida</button></div>
+  <div class="row small"><button id="soundBtn2" class="link"></button><button id="qualityBtn2" class="link"></button></div>
+</section>
+
+<section id="end" class="screen veil" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <h2 id="endTitle"></h2>
+  <p id="endText"></p>
+  <dl id="endStats"></dl>
+  <div id="endDamage"></div>
+  <div class="row"><button id="againBtn" class="big">Otra noche</button><button id="menuBtn" class="alt">Ir al altar</button></div>
+</section>
+
+<p id="fail" hidden>Tu navegador no pudo iniciar los gráficos 3D. Activa la aceleración por hardware o prueba con otro navegador.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
